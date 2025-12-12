@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sávia Apartamentos - Alto Padrão</title>
+
+  <!-- Performance: preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       BASE / TOKENS (premium)
+    ========================== */
+    :root{
+      --bg: #ffffff;
+      --surface: #faf7f1;         /* marfim suave */
+      --text: #131313;
+      --muted: #5c5c5c;
+      --line: rgba(19,19,19,.10);
+
+      --gold: #bfa148;            /* seu dourado */
+      --gold-2: #a78c33;
+
+      --shadow-sm: 0 6px 22px rgba(0,0,0,.08);
+      --shadow-md: 0 14px 40px rgba(0,0,0,.12);
+
+      --radius-lg: 22px;
+      --radius-md: 14px;
+
+      --container: 1120px;
+      --pad: 20px;
+
+      --header-h: 76px;
+    }
+
+    *{ margin: 0; padding: 0; box-sizing: border-box; }
+    html{ scroll-behavior: smooth; }
+    body{
+      font-family: 'Roboto', system-ui, -apple-system, Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    a{ text-decoration: none; color: inherit; }
+    img{ display: block; max-width: 100%; height: auto; }
+    section{ scroll-margin-top: calc(var(--header-h) + 18px); }
+
+    .container{
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--pad);
+    }
+
+    /* =========================
+       HEADER (luxo + blur)
+    ========================== */
+    header{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      z-index: 1000;
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .header-inner{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand{
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      letter-spacing: .4px;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .brand .name{
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .brand .tag{
+      font-size: 12px;
+      color: var(--muted);
+      border-left: 1px solid var(--line);
+      padding-left: 10px;
+    }
+
+    nav{
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-weight: 500;
+    }
+    nav a{
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: rgba(19,19,19,.84);
+      padding: 10px 6px;
+      position: relative;
+      outline: none;
+    }
+    nav a::after{
+      content:"";
+      position:absolute;
+      left: 6px;
+      right: 6px;
+      bottom: 6px;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .24s ease;
+    }
+    nav a:hover{ color: var(--text); }
+    nav a:hover::after{ transform: scaleX(1); }
+
+    .menu-btn{
+      display: none;
+      border: 1px solid rgba(0,0,0,.10);
+      background: rgba(255,255,255,.75);
+      height: 42px;
+      width: 46px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,.06);
+    }
+    .menu-btn span{
+      display:block;
+      width: 20px;
+      height: 2px;
+      background: #1c1c1c;
+      margin: 5px auto;
+      border-radius: 2px;
+    }
+
+    /* =========================
+       HERO (mais premium)
+    ========================== */
+    .hero{
+      padding-top: calc(var(--header-h) + 44px);
+      padding-bottom: 84px;
+      background:
+        radial-gradient(1200px 500px at 50% -10%, rgba(191,161,72,.14), transparent 55%),
+        linear-gradient(180deg, var(--surface), #ffffff 60%);
+    }
+    .hero-grid{
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 46px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .hero h1{
+      font-family: "Playfair Display", serif;
+      font-size: 52px;
+      line-height: 1.06;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .hero p{
+      font-size: 18px;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 56ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-media{
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0,0,0,.08);
+      background: #fff;
+    }
+    .hero-media img{
+      width: 100%;
+      height: auto;
+    }
+
+    .btn-group{
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 14px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn:focus{
+      outline: 3px solid rgba(191,161,72,.35);
+      outline-offset: 2px;
+    }
+    .btn-whatsapp{
+      background: #25D366;
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(37,211,102,.22);
+    }
+    .btn-whatsapp:hover{ transform: translateY(-2px); box-shadow: 0 18px 36px rgba(37,211,102,.28); }
+
+    .btn-view{
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(191,161,72,.22);
+    }
+    .btn-view:hover{ transform: translateY(-2px); background: var(--gold-2); }
+
+    .btn-ghost{
+      background: rgba(255,255,255,.65);
+      border-color: rgba(0,0,0,.10);
+      color: var(--text);
+    }
+    .btn-ghost:hover{ transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+    /* =========================
+       SEÇÃO DIFERENCIAIS
+    ========================== */
+    .features{
+      padding: 96px 0;
+      background: #fff;
+    }
+    .section-title{
+      text-align: center;
+      margin-bottom: 54px;
+    }
+    .section-title h2{
+      font-family: "Playfair Display", serif;
+      font-size: 40px;
+      letter-spacing: -.01em;
+      margin-bottom: 10px;
+    }
+    .section-title p{
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.75;
+      max-width: 68ch;
+      margin: 0 auto;
+    }
+
+    .feature-grid{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .card{
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      background: linear-gradient(180deg, rgba(250,247,241,.55), #fff);
+      box-shadow: 0 10px 28px rgba(0,0,0,.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+      min-height: 210px;
+    }
+    .card:hover{ transform: translateY(-4px); box-shadow: 0 18px 46px rgba(0,0,0,.10); }
+
+    .card img{
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,.10));
+    }
+    .card h3{
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    .card p{
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* =========================
+       CTA FINAL
+    ========================== */
+    .cta{
+      padding: 84px 0;
+      background:
+        radial-gradient(900px 260px at 50% 0%, rgba(191,161,72,.16), transparent 60%),
+        #121212;
+      color: #fff;
+    }
+    .cta-inner{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      background: rgba(255,255,255,.04);
+    }
+    .cta h3{
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+    .cta p{
+      color: rgba(255,255,255,.78);
+      line-height: 1.7;
+      max-width: 60ch;
+    }
+
+    /* =========================
+       FOOTER
+    ========================== */
+    footer{
+      background: #0f0f0f;
+      color: rgba(255,255,255,.86);
+      padding: 56px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-grid{
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 20px;
+      align-items: start;
+    }
+    footer .ft-title{
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    footer p, footer a{
+      font-size: 14px;
+      color: rgba(255,255,255,.72);
+      line-height: 1.7;
+    }
+    footer a{ color: rgba(191,161,72,.95); }
+    footer a:hover{ color: #fff; }
+
+    .copyright{
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      font-size: 13px;
+      color: rgba(255,255,255,.55);
+      text-align: center;
+    }
+
+    /* =========================
+       MOBILE
+    ========================== */
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .hero h1{ font-size: 44px; }
+      .feature-grid{ grid-template-columns: 1fr; }
+      .cta-inner{ flex-direction: column; align-items: flex-start; }
+      .footer-grid{ grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px){
+      nav{ display: none; }
+      .menu-btn{ display: inline-block; }
+
+      /* menu mobile dropdown */
+      .mobile-nav{
+        display: none;
+        position: fixed;
+        top: var(--header-h);
+        left: 0;
+        right: 0;
+        background: rgba(255,255,255,.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(0,0,0,.06);
+        padding: 12px var(--pad) 16px;
+        z-index: 999;
+      }
+      .mobile-nav a{
+        display:block;
+        padding: 12px 8px;
+        border-radius: 12px;
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        font-size: 13px;
+        color: rgba(19,19,19,.84);
+      }
+      .mobile-nav a:hover{
+        background: rgba(191,161,72,.10);
+        color: var(--text);
+      }
+
+      .hero h1{ font-size: 40px; }
+    }
+
+    /* Acessibilidade: reduz animações */
+    @media (prefers-reduced-motion: reduce){
+      *{ transition: none !important; scroll-behavior: auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="brand" aria-label="Marca">
+        <div class="name">Sávia</div>
+        <div class="tag">Alto Padrão</div>
+      </div>
+
+      <nav aria-label="Navegação principal">
+        <a href="#hero">Início</a>
+        <a href="#features">Diferenciais</a>
+        <a href="#contact">Contato</a>
+      </nav>
+
+      <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV MOBILE -->
+  <div id="mobileNav" class="mobile-nav" role="navigation" aria-label="Navegação mobile">
+    <div class="container">
+      <a href="#hero">Início</a>
+      <a href="#features">Diferenciais</a>
+      <a href="#contact">Contato</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Sávia – Apartamentos de Alto Padrão</h1>
+        <p>
+          O Sávia redefine o conceito de viver bem. Apartamentos amplos, modernos, com acabamento
+          premium e uma vista panorâmica exclusiva. Arquitetura elegante, área de lazer completa
+          e localização privilegiada para quem busca conforto, segurança e sofisticação.
+        </p>
+
+        <div class="btn-group">
+          <a class="btn btn-whatsapp" href="https://wa.me/556592332959" target="_blank" rel="noopener noreferrer">
+            Entrar em contato agora
+          </a>
+
+          <a class="btn btn-view" href="https://mapa.granincorporadora.com.br/share/1fd46802-fec7-44a6-980f-c47222ca64c1/constructions/348032cc-3a72-4892-9682-05acffad7404"
+             target="_blank" rel="noopener noreferrer">
+            Ver Vista Panorâmica
+          </a>
+
+          <a class="btn btn-ghost" href="#features">
+            Ver diferenciais
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media" aria-label="Imagem do empreendimento">
+        <img src="imagens/img1.jpg" alt="Sávia Apartamentos" />
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="features" class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Diferenciais do Sávia</h2>
+        <p>
+          Um projeto pensado para quem valoriza estética, conforto e detalhes. Cada escolha do Sávia comunica exclusividade.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="card">
+          <img src="imagens/icon1.png" alt="Acabamento Premium" />
+          <h3>Acabamento Premium</h3>
+          <p>Materiais de alta qualidade e detalhes sofisticados em cada apartamento.</p>
+        </article>
+
+        <article class="card">
+          <img src="imagens/icon2.png" alt="Vista Panorâmica" />
+          <h3>Vista Panorâmica</h3>
+          <p>Aproveite uma vista exclusiva e deslumbrante da cidade.</p>
+        </article>
+
+        <article class="card">
+          <img src="imagens/icon3.png" alt="Área de Lazer" />
+          <h3>Área de Lazer Completa</h3>
+          <p>Piscina, academia, salão de festas e espaços de convivência premium.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta" aria-label="Chamada para ação">
+    <div class="container">
+      <div class="cta-inner">
+        <div>
+          <h3>Agende uma apresentação exclusiva</h3>
+          <p>
+            Receba detalhes do empreendimento, condições e materiais do acabamento.
+            Atendimento personalizado para clientes de alto padrão.
+          </p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-whatsapp" href="https://wa.me/556592332959" target="_blank" rel="noopener noreferrer">
+            Falar no WhatsApp
+          </a>
+          <a class="btn btn-view" href="#contact">Ver contato</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER / CONTATO -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="ft-title">Contato Sávia</div>
+          <p>Atendimento com discrição e foco em experiência premium.</p>
+        </div>
+
+        <div>
+          <div class="ft-title">WhatsApp</div>
+          <p><a href="https://wa.me/556592332959" target="_blank" rel="noopener noreferrer">+55 65 9233-2959</a></p>
+        </div>
+
+        <div>
+          <div class="ft-title">Email</div>
+          <p><a href="mailto:contato@savia.com.br">contato@savia.com.br</a></p>
+        </div>
+      </div>
+
+      <div class="copyright">© 2025 Sávia Apartamentos. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    const btn = document.querySelector(".menu-btn");
+    const nav = document.getElementById("mobileNav");
+
+    function closeMenu(){
+      nav.style.display = "none";
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    btn.addEventListener("click", () => {
+      const isOpen = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!isOpen));
+      nav.style.display = isOpen ? "none" : "block";
+    });
+
+    // Fecha ao clicar em um link
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+
+    // Fecha com ESC
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closeMenu();
+    });
+  </script>
+</body>
+</html>
